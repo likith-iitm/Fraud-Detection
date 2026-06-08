@@ -1,0 +1,8 @@
+data/
+catboost_info/
+__pycache__/
+*.csv
+*.xlsx
+*.pkl
+*.joblib
+.ipynb_checkpoints/
