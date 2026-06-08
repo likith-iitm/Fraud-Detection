@@ -1,221 +1,264 @@
-IEEE-CIS Fraud Detection using Machine Learning
-Project Overview
-Financial fraud detection is a highly imbalanced classification problem where fraudulent transactions represent only a small fraction of all transactions. The objective of this project is to identify fraudulent transactions while minimizing false alarms.
+# IEEE-CIS Fraud Detection using Machine Learning
 
-This project was built using the IEEE-CIS Fraud Detection dataset and follows a complete machine learning workflow including data preprocessing, memory optimization, feature engineering, model comparison, explainability, and cross-validation.
+## Overview
 
-Dataset Description
+This project focuses on detecting fraudulent financial transactions using machine learning techniques on the IEEE-CIS Fraud Detection dataset.
+
+Fraud detection is a highly imbalanced classification problem where fraudulent transactions represent only a small percentage of all transactions. The goal is to accurately identify fraudulent activities while minimizing false positives.
+
+The project covers the complete machine learning workflow including data preprocessing, memory optimization, feature engineering, model comparison, threshold tuning, explainability, and cross-validation.
+
+---
+
+## Dataset
+
+Dataset: IEEE-CIS Fraud Detection
+
 The dataset contains:
 
-590,540 transactions
-More than 430 features
-Transaction information
-Identity information
-Device information
-Email-related information
-Anonymized engineered features
+* 590,540 transactions
+* 430+ features
+* Transaction information
+* Identity information
+* Device information
+* Email information
+* Engineered anonymous features
+
 Target Variable:
 
-isFraud = 1 → Fraudulent Transaction
-isFraud = 0 → Legitimate Transaction
+* 0 → Legitimate Transaction
+* 1 → Fraudulent Transaction
+
 Class Distribution:
 
-Non-Fraud: 96.5%
-Fraud: 3.5%
-This severe class imbalance makes fraud detection challenging because accuracy alone becomes a misleading metric.
+* Non-Fraud: 96.5%
+* Fraud: 3.5%
 
-Understanding the Feature Groups
-The dataset contains several groups of features.
+Because of this severe class imbalance, accuracy alone is not a reliable evaluation metric.
 
-Transaction Features
+---
+
+## Understanding the Features
+
+### Transaction Features
+
 Examples:
 
-TransactionAmt
-TransactionDT
-ProductCD
-These represent transaction-related information such as amount, timing, and transaction category.
+* TransactionAmt
+* TransactionDT
+* ProductCD
 
+These describe transaction amount, timing, and product categories.
 
-Card Features
+### Card Features
+
 Examples:
 
-card1
-card2
-card3
-card4
-card5
-card6
-These contain card-related information.
+* card1
+* card2
+* card3
+* card4
+* card5
+* card6
 
-Email Features
+These represent payment card information.
+
+### Identity Features
+
 Examples:
 
-P_emaildomain
-R_emaildomain
-These represent purchaser and recipient email domains.
+* id_01
+* id_12
+* id_30
+* id_33
 
-Identity Features
+These contain browser, operating system, and device-related information.
+
+### D Features
+
 Examples:
 
-id_01
-id_12
-id_30
-id_33
-These contain identity, browser, device, and operating system information.
+* D1
+* D6
+* D7
+* D14
 
-D Features
+The exact meanings of these features were intentionally hidden by IEEE for privacy reasons.
+
+Community analysis suggests that they represent time-based behavioral information.
+
+### V Features
+
 Examples:
 
-D1
-D2
-D7
-D14
-The exact meaning of these features was intentionally hidden by IEEE to preserve privacy.
+* V1
+* V70
+* V201
+* V258
 
-Community analysis suggests that these features are related to time-based and behavioral information.
-
-V Features
-Examples:
-
-V1
-V2
-V100
-V201
-V258
 These are anonymized engineered features.
 
-Unlike PCA-transformed variables, the V-features are believed to be aggregated risk signals, interaction variables, and behavioral indicators generated during feature engineering.
+The exact definitions are unknown, but they contain highly valuable fraud-related information and were among the most important predictors in this project.
 
-The exact meaning of these variables is unknown.
+---
 
-Why We Do Not Focus on Individual V or D Features
-Many of the most important variables in the dataset are anonymized.
+## Why We Do Not Interpret Every V and D Feature
 
-Examples:
+Unlike traditional datasets, many variables in the IEEE-CIS dataset are anonymized.
 
-V201
-V258
-V257
-D7
-Since their true meaning is unavailable, interpreting them individually provides limited value.
+Instead of attempting to manually interpret unknown variables, the focus was placed on:
 
-Instead of trying to understand each feature manually, the project focuses on:
+* Model performance
+* Feature importance
+* Fraud detection capability
+* Cross-validation stability
 
-Feature importance
-SHAP explainability
-Model performance
-Cross-validation stability
-This approach reflects real-world machine learning practice where prediction quality is often more important than knowing the exact business meaning of every engineered feature.
+This reflects real-world machine learning workflows where predictive performance is often more important than knowing the exact business meaning of every engineered feature.
 
-Memory Optimization
+---
+
+## Memory Optimization
+
 Initial memory usage:
 
-2514 MB
+* 2514 MB
 
-After optimization:
+Final memory usage:
 
-944 MB
+* 944 MB
 
 Techniques used:
 
-Integer downcasting
-Float downcasting
-Category conversion
-Removal of unnecessary memory overhead
+* Integer downcasting
+* Float downcasting
+* Category conversion
+* Removal of unnecessary memory overhead
+
 Memory reduction achieved:
 
-62%
+* Approximately 62%
 
-This significantly improved processing efficiency and training speed.
+---
 
-Missing Value Analysis
-The dataset contains numerous features with extremely high missing percentages.
+## Missing Value Handling
+
+The dataset contains a large number of missing values.
 
 Steps performed:
 
-Identified features with more than 95% missing values.
-Removed highly sparse features.
-Preserved potentially useful features even when missing values were high.
-Filled numerical missing values using median imputation.
-Encoded categorical features after handling missing values.
-Feature Engineering
-Created additional features:
+1. Identified features with extremely high missing percentages.
+2. Removed features with excessive missing values.
+3. Retained potentially useful columns despite high sparsity.
+4. Filled numerical missing values using median imputation.
+5. Encoded categorical variables for model training.
 
-TransactionAmt_log
-Transaction amounts are highly skewed.
+---
 
-A logarithmic transformation was applied to reduce skewness and improve model learning.
+## Feature Engineering
 
-Has_P_email
-Indicates whether purchaser email information exists.
+Additional features were created to improve model performance.
 
-Has_R_email
-Indicates whether recipient email information exists.
+### TransactionAmt_log
 
-Has_DeviceInfo
-Indicates whether device information is available.
+Applied logarithmic transformation to reduce skewness in transaction amounts.
 
-Why Multiple Models Were Tested
-Machine learning projects should not rely on a single algorithm.
+### Has_P_email
 
-Different models learn different patterns.
+Indicates whether purchaser email information is available.
 
-The purpose of testing multiple models was to understand:
+### Has_R_email
 
-Which model handles class imbalance better
-Which model generalizes best
-Which model produces the highest fraud detection performance
-Model Comparison
-Logistic Regression
+Indicates whether recipient email information is available.
+
+### Has_DeviceInfo
+
+Indicates whether device information exists.
+
+---
+
+## Models Evaluated
+
+### Logistic Regression
+
 Results:
 
-Accuracy: 82.6%
-Precision: 13.5%
-Recall: 73.4%
-F1 Score: 0.228
+* Accuracy: 82.6%
+* Precision: 13.5%
+* Recall: 73.4%
+* F1 Score: 0.228
+
 Observation:
 
-The model achieved high recall but produced many false alarms.
+High recall but excessive false positives.
 
-Random Forest
+---
+
+### Random Forest
+
 Results:
 
-Accuracy: 97.9%
-Precision: 95.0%
-Recall: 41.3%
-F1 Score: 0.576
+* Accuracy: 97.9%
+* Precision: 95.0%
+* Recall: 41.3%
+* F1 Score: 0.576
+
 Observation:
 
-The model was highly conservative and missed many fraud cases.
+Very high precision but missed many fraudulent transactions.
 
-XGBoost
+---
+
+### CatBoost
+
 Results:
 
-Accuracy: 98.2%
-Precision: 93.5%
-Recall: 50.7%
-F1 Score: 0.658
-ROC-AUC: 0.951
+* Accuracy: 97.8%
+* Precision: 92.4%
+* Recall: 39.3%
+* F1 Score: 0.551
+* ROC-AUC: 0.908
+
 Observation:
 
-XGBoost achieved the best balance between fraud detection and false positive control.
+Performed reasonably well but was outperformed by XGBoost.
 
-CatBoost
+---
+
+### XGBoost
+
 Results:
 
-Accuracy: 97.8%
-Precision: 92.4%
-Recall: 39.3%
-F1 Score: 0.551
-ROC-AUC: 0.908
+* Accuracy: 98.2%
+* Precision: 93.5%
+* Recall: 50.7%
+* F1 Score: 0.658
+* ROC-AUC: 0.951
+
 Observation:
 
-CatBoost underperformed compared to XGBoost on this dataset.
+Provided the best balance between fraud detection capability and false positive control.
 
-Threshold Tuning
+---
+
+## Why XGBoost Was Selected
+
+Multiple machine learning algorithms were evaluated.
+
+* Logistic Regression produced excessive false positives.
+* Random Forest achieved high precision but missed many fraud cases.
+* CatBoost achieved lower ROC-AUC and F1-score than XGBoost.
+
+XGBoost consistently delivered the strongest overall performance and remained stable during cross-validation.
+
+For these reasons, XGBoost was selected as the final model.
+
+---
+
+## Threshold Tuning
+
 By default, XGBoost predicts fraud when probability exceeds 0.50.
 
-Several thresholds were evaluated.
+Several thresholds were tested.
 
 Best Result:
 
@@ -223,60 +266,77 @@ Threshold = 0.20
 
 Performance:
 
-Precision: 0.773
-Recall: 0.666
-F1 Score: 0.716
-This significantly improved fraud detection without retraining the model.
+* Precision: 0.773
+* Recall: 0.666
+* F1 Score: 0.716
 
-Model Explainability
-SHAP was used to explain model predictions.
+This improved fraud detection performance without retraining the model.
 
-Top contributing features included:
+---
 
-V201
-V258
-V257
-V244
-V70
-card6
-SHAP helped identify which features most strongly influenced fraud predictions.
+## Cross Validation
 
-Cross Validation
 5-Fold Stratified Cross Validation was performed.
 
 Results:
 
-Fold 1: 0.9502
-Fold 2: 0.9503
-Fold 3: 0.9484
-Fold 4: 0.9487
-Fold 5: 0.9483
+* Fold 1: 0.9502
+* Fold 2: 0.9503
+* Fold 3: 0.9484
+* Fold 4: 0.9487
+* Fold 5: 0.9483
+
 Mean ROC-AUC:
 
-0.9492
+* 0.9492
 
 The low variance across folds indicates strong model stability and good generalization.
 
-Final Results
+---
+
+## Final Results
+
 Best Model:
 
-XGBoost
+* XGBoost
 
-Best ROC-AUC:
+Performance:
 
-0.951
+* ROC-AUC: 0.951
+* Cross Validation ROC-AUC: 0.949
+* Best F1 Score: 0.716
 
-Cross Validation ROC-AUC:
+---
 
-0.949
+## Technologies Used
 
-Best F1 Score:
+* Python
+* Pandas
+* NumPy
+* Scikit-Learn
+* XGBoost
+* CatBoost
+* SHAP
+* Jupyter Notebook
+* Git
+* GitHub
 
-0.716
+---
 
-Key Learnings
-Memory optimization is critical when working with large datasets.
-Accuracy is not an appropriate metric for highly imbalanced problems.
-Threshold tuning can significantly improve fraud detection performance.
-Explainability techniques such as SHAP provide valuable model insights.
-Gradient boosting methods outperform traditional machine learning models on complex tabular fraud datasets.
+## Key Learnings
+
+* Memory optimization is critical for large datasets.
+* Accuracy is not suitable for highly imbalanced problems.
+* Threshold tuning can significantly improve fraud detection.
+* Ensemble boosting methods outperform traditional ML models on complex tabular datasets.
+* Cross-validation is essential for measuring model stability.
+
+---
+
+## Future Improvements
+
+* Optuna Hyperparameter Optimization
+* LightGBM Comparison
+* Advanced Feature Selection
+* Real-Time Fraud Detection Pipeline
+* Model Deployment using Streamlit
